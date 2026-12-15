@@ -1,27 +1,32 @@
 
-name: devOps-app
+name: Python Calculator CI
 
 on:
   push:
     branches:
-      -devlepment 
+      - main
+      - development
 
   pull_request:
     branches:
-      -devlepment 
+      - main
+      - development
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: bulid docker images
-        runs: docker run -t devOps.app
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: images
-        runs: docker images 
+      - name: Run Python Syntax Check
+        run: python -m py_compile index.py
 
-        
+      - name: Build Docker Image
+        run: docker build -t calculator-app .

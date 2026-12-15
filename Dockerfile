@@ -1,5 +1,8 @@
-FROM nginx:alpine
 
-COPY index.html /usr/share/nginx/html/index.html
+FROM python:3.11-slim
 
-EXPOSE 80
+WORKDIR /app
+
+COPY index.py .
+
+CMD ["python", "-u", "index.py"]
