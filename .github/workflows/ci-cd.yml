@@ -1,0 +1,27 @@
+
+name: devOps-app
+
+on:
+  push:
+    branches:
+      -devlepment 
+
+  pull_request:
+    branches:
+      -devlepment 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: bulid docker images
+        runs: docker run -t devOps.app
+
+      - name: images
+        runs: docker images 
+
+        
