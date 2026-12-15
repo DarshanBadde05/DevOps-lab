@@ -1,11 +1,5 @@
-FROM python:3.11-slim
+FROM nginx:alpine
 
-WORKDIR /app
+COPY index.html /usr/share/nginx/html/index.html
 
-COPY . .
-
-
-CMD ["python","index.py"]
-
-
-
+EXPOSE 80
